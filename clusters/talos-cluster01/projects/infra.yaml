@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: infra
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-5"
+spec:
+  description: Infrastructure components
+  sourceRepos:
+    - https://github.com/maeshinshin/k8s-clusters.git
+  destinations:
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
