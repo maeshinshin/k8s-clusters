@@ -18,6 +18,7 @@ spec:
     - https://kubescape.github.io/helm-charts
     - https://aquasecurity.github.io/helm-charts
     - https://falcosecurity.github.io/charts
+    - https://charts.goauthentik.io
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
@@ -37,6 +38,8 @@ spec:
       namespace: trivy-system
     - server: https://kubernetes.default.svc
       namespace: falco
+    - server: https://kubernetes.default.svc
+      namespace: authentik
     - server: https://kubernetes.default.svc
       namespace: kube-system
     - server: https://kubernetes.default.svc

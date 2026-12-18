@@ -1,0 +1,25 @@
+
+authentik:
+  existingSecret:
+    secretName: authentik-secrets
+
+postgresql:
+  enabled: true
+  auth:
+    existingSecret: authentik-postgresql
+  primary:
+    persistence:
+      storageClass: ceph-block
+      size: 8Gi
+
+server:
+  service:
+    type: LoadBalancer
+    annotations:
+      lbipam.cilium.io/ips: 192.168.0.67
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      labels:
+        release: kube-prometheus-stack
