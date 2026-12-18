@@ -1,0 +1,8 @@
+# CRDs come from Ichor's Cilium release (1.20.5): cilium.io/v2 for the pool.
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: default-pool
+spec:
+  blocks:
+    - cidr: 192.168.0.64/26

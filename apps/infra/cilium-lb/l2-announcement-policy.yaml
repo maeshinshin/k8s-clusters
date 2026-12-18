@@ -1,0 +1,9 @@
+# cilium.io/v2alpha1 is the version the Cilium 1.20 L2 announcements docs use.
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: default-l2
+spec:
+  loadBalancerIPs: true
+  interfaces:
+    - ^enp1s0$
