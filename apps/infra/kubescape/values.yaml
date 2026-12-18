@@ -1,0 +1,24 @@
+clusterName: talos-cluster01
+
+defaultFrameworks:
+  - cis-v1.10.0
+  - nsa
+  - mitre
+
+certificates:
+  strategy: initContainer
+
+persistence:
+  storageClass: ceph-block
+
+capabilities:
+  configurationScan: enable
+  vulnerabilityScan: enable
+  nodeScan: enable
+  runtimeDetection: disable
+  malwareDetection: disable
+  admissionController: disable
+
+kubescape:
+  serviceMonitor:
+    enabled: false

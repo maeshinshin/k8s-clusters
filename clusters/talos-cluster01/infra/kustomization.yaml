@@ -13,3 +13,6 @@ resources:
   - sealed-secrets-app.yaml
   - kyverno-app.yaml
   - kyverno-policies-app.yaml
+  - kubescape-app.yaml
+  - trivy-operator-app.yaml
+  - falco-app.yaml

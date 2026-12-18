@@ -1,0 +1,32 @@
+
+driver:
+  kind: modern_ebpf
+
+metrics:
+  enabled: true
+serviceMonitor:
+  create: true
+  labels:
+    release: kube-prometheus-stack
+grafana:
+  dashboards:
+    enabled: true
+
+falcosidekick:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+  grafana:
+    dashboards:
+      enabled: true
+  webui:
+    enabled: true
+    replicaCount: 1
+    user: ""
+    existingSecret: falcosidekick-ui-credentials
+    service:
+      type: ClusterIP
+    redis:
+      storageClass: ceph-block

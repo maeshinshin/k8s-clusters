@@ -1,0 +1,28 @@
+
+operator:
+  vulnerabilityScannerEnabled: true
+  configAuditScannerEnabled: true
+  rbacAssessmentScannerEnabled: true
+  exposedSecretScannerEnabled: true
+  infraAssessmentScannerEnabled: false
+  clusterComplianceEnabled: true
+  metricsFindingsEnabled: true
+  builtInTrivyServer: true
+  scanJobsConcurrentLimit: 2
+
+compliance:
+  specs:
+    - k8s-cis-1.23
+    - k8s-nsa-1.0
+
+serviceMonitor:
+  enabled: true
+  labels:
+    release: kube-prometheus-stack
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
