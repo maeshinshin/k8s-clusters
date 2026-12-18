@@ -1,0 +1,77 @@
+# From the Kyverno policy library: best-practices-gpol/add-network-policy.
+# Changes: skip system and platform namespaces, react to namespace CREATE only,
+# and add an allow-dns policy so a new namespace can still resolve names.
+#
+# Why this does not break running apps:
+#   - operations is CREATE only. Namespaces that exist today are never touched,
+#     not even when Argo CD or kubectl updates them later.
+#   - the namespaces this repo creates are listed below, so apps added by this
+#     repo keep their traffic.
+#   - a generate policy has no Audit mode. The first stage is therefore narrow:
+#     only namespaces created after this policy, for people who ask for them.
+# Roll back: delete this file; NetworkPolicies already generated stay until
+# removed by hand (kubectl delete networkpolicy default-deny allow-dns -n <ns>).
+apiVersion: policies.kyverno.io/v1
+kind: GeneratingPolicy
+metadata:
+  name: add-networkpolicy
+  annotations:
+    policies.kyverno.io/title: Add Network Policy
+    policies.kyverno.io/category: Multi-Tenancy
+    policies.kyverno.io/subject: NetworkPolicy
+    policies.kyverno.io/minversion: 1.17.0
+    policies.kyverno.io/description: >-
+      Every new namespace gets a default-deny NetworkPolicy (ingress and egress)
+      and an allow-dns policy. Application teams add their own allow rules.
+spec:
+  evaluation:
+    synchronize:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["namespaces"]
+  matchConditions:
+    - name: not-a-system-or-platform-namespace
+      expression: >-
+        !(object.metadata.name in [
+          'default', 'kube-system', 'kube-public', 'kube-node-lease',
+          'cilium-secrets', 'argocd', 'monitoring', 'rook-ceph', 'kubevirt', 'cdi',
+          'kyverno', 'kubescape', 'trivy-system', 'falco', 'authentik', 'ichor-system'
+        ])
+  variables:
+    - name: targetNs
+      expression: "object.metadata.name"
+    - name: downstream
+      expression: >-
+        [
+          {
+            "kind": dyn("NetworkPolicy"),
+            "apiVersion": dyn("networking.k8s.io/v1"),
+            "metadata": dyn({"name": "default-deny"}),
+            "spec": dyn({
+              "podSelector": dyn({}),
+              "policyTypes": dyn(["Ingress", "Egress"])
+            })
+          },
+          {
+            "kind": dyn("NetworkPolicy"),
+            "apiVersion": dyn("networking.k8s.io/v1"),
+            "metadata": dyn({"name": "allow-dns"}),
+            "spec": dyn({
+              "podSelector": dyn({}),
+              "policyTypes": dyn(["Egress"]),
+              "egress": dyn([{
+                "to": [{
+                  "namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "kube-system"}},
+                  "podSelector": {"matchLabels": {"k8s-app": "kube-dns"}}
+                }],
+                "ports": [{"protocol": "UDP", "port": 53}, {"protocol": "TCP", "port": 53}]
+              }])
+            })
+          }
+        ]
+  generate:
+    - expression: generator.Apply(variables.targetNs, variables.downstream)

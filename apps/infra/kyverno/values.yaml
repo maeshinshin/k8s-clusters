@@ -1,0 +1,35 @@
+# kyverno 3.10.0 (Kyverno v1.20.0). Policies live in apps/infra/kyverno-policies.
+# 1.20 only runs the policies.kyverno.io types (ValidatingPolicy, GeneratingPolicy,
+# ImageValidatingPolicy); legacy ClusterPolicy objects are no longer enforced.
+
+# Three admission replicas: the webhook has to survive a node reboot
+# (the three control planes are also the workers).
+admissionController:
+  replicas: 3
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+
+backgroundController:
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+reportsController:
+  # disallow-latest-tag matches pods/ephemeralcontainers; without read access
+  # the policy reports "missing permissions" and stays not ready.
+  rbac:
+    clusterRole:
+      extraResources:
+        - apiGroups: ['']
+          resources: [pods/ephemeralcontainers]
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+cleanupController:
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack

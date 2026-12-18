@@ -11,3 +11,5 @@ resources:
   - cdi-app.yaml
   - kubevirt-app.yaml
   - sealed-secrets-app.yaml
+  - kyverno-app.yaml
+  - kyverno-policies-app.yaml

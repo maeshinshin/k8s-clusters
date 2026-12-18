@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kyverno-policies
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "8"
+spec:
+  project: infra
+  sources:
+    # Pod Security Standards (restricted), from the Kyverno chart.
+    - repoURL: https://kyverno.github.io/kyverno
+      chart: kyverno-policies
+      targetRevision: 3.10.0
+      helm:
+        valueFiles:
+          - $values/apps/infra/kyverno-policies/values.yaml
+    # The other policies, as plain manifests.
+    - repoURL: https://github.com/maeshinshin/k8s-clusters.git
+      targetRevision: HEAD
+      path: apps/infra/kyverno-policies/custom
+    - repoURL: https://github.com/maeshinshin/k8s-clusters.git
+      targetRevision: HEAD
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kyverno
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true

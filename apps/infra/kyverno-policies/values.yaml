@@ -1,0 +1,27 @@
+# kyverno-policies 3.10.0: the Pod Security Standards as ValidatingPolicy objects.
+# The other policies of this stack are plain manifests in ./custom, taken from
+# the Kyverno policy library (github.com/kyverno/policies).
+
+# baseline + restricted. The chart applies the restricted set on top of baseline.
+podSecurityStandard: restricted
+
+# Audit: violations show up in PolicyReports and metrics, nothing is refused.
+# Move to Enforce per policy only after the reports are clean.
+validationFailureAction: Audit
+
+# If the Kyverno webhook is down, let pods through. Fail would block every pod
+# creation on a cluster whose control planes are also its workers.
+failurePolicy: Ignore
+
+# Namespaces that run privileged on purpose (Talos exempts the first four from
+# Pod Security; the others carry the privileged label in their Application).
+vpolExclude:
+  excludeNamespaces:
+    - kube-system
+    - rook-ceph
+    - kubevirt
+    - cdi
+    - monitoring
+    - kubescape
+    - trivy-system
+    - falco
