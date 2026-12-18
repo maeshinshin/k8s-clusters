@@ -9,7 +9,10 @@ spec:
   description: Infrastructure components
   sourceRepos:
     - https://github.com/maeshinshin/k8s-clusters.git
+    - https://argoproj.github.io/argo-helm
   destinations:
+    - server: https://kubernetes.default.svc
+      namespace: argocd
   clusterResourceWhitelist:
     - group: "*"
       kind: "*"
