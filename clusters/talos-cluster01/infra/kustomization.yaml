@@ -10,3 +10,4 @@ resources:
   - ceph-dashboards-app.yaml
   - cdi-app.yaml
   - kubevirt-app.yaml
+  - sealed-secrets-app.yaml
