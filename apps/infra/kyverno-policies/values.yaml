@@ -1,0 +1,17 @@
+
+podSecurityStandard: restricted
+
+validationFailureAction: Audit
+
+failurePolicy: Ignore
+
+vpolExclude:
+  excludeNamespaces:
+    - kube-system
+    - rook-ceph
+    - kubevirt
+    - cdi
+    - monitoring
+    - kubescape
+    - trivy-system
+    - falco

@@ -1,0 +1,28 @@
+
+admissionController:
+  replicas: 3
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+
+backgroundController:
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+reportsController:
+  rbac:
+    clusterRole:
+      extraResources:
+        - apiGroups: ['']
+          resources: [pods/ephemeralcontainers]
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+cleanupController:
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
