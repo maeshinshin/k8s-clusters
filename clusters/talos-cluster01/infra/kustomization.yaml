@@ -16,3 +16,4 @@ resources:
   - kubescape-app.yaml
   - trivy-operator-app.yaml
   - falco-app.yaml
+  - authentik-app.yaml

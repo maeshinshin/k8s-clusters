@@ -1,0 +1,34 @@
+# authentik 2026.11.1. No Redis: this release keeps cache and queues in PostgreSQL.
+
+# Secrets are not in git. Two Secrets, made with kubeseal:
+#   authentik-secrets     AUTHENTIK_SECRET_KEY, AUTHENTIK_POSTGRESQL__PASSWORD, plus
+#                         AUTHENTIK_POSTGRESQL__HOST/__NAME/__USER
+#   authentik-postgresql  postgres-password, password
+# With existingSecret set the chart renders no authentik.* env at all (checked
+# with helm template: only envFrom the Secret), so the connection settings
+# live in that Secret too, not here.
+authentik:
+  existingSecret:
+    secretName: authentik-secrets
+
+# PostgreSQL from the chart's bundled subchart (single primary, no HA).
+postgresql:
+  enabled: true
+  auth:
+    existingSecret: authentik-postgresql
+  primary:
+    persistence:
+      storageClass: ceph-block
+      size: 8Gi
+
+server:
+  service:
+    type: LoadBalancer
+    annotations:
+      lbipam.cilium.io/ips: 192.168.0.67
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      labels:
+        release: kube-prometheus-stack

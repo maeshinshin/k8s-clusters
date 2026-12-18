@@ -18,6 +18,7 @@ spec:
     - https://kubescape.github.io/helm-charts
     - https://aquasecurity.github.io/helm-charts
     - https://falcosecurity.github.io/charts
+    - https://charts.goauthentik.io
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
@@ -38,9 +39,16 @@ spec:
     - server: https://kubernetes.default.svc
       namespace: falco
     - server: https://kubernetes.default.svc
+      namespace: authentik
+    # kube-prometheus-stack puts the kubelet and control-plane Services here;
+    # cilium-lb holds only cluster-scoped objects; sealed-secrets runs here
+    # because kubeseal expects its controller in kube-system.
+    - server: https://kubernetes.default.svc
       namespace: kube-system
+    # cilium-lb adds the ichor-ui LAN Service there.
     - server: https://kubernetes.default.svc
       namespace: ichor-system
+  # Broad on purpose: the charts and operators install CRDs, webhooks and RBAC.
   clusterResourceWhitelist:
     - group: "*"
       kind: "*"
