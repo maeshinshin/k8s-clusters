@@ -1,0 +1,9 @@
+# rook-ceph operator chart v1.21.4. The chart defaults suit Talos: the operator
+# runs unprivileged and the CSI drivers come from the ceph-csi-drivers app.
+# The rook-ceph namespace is exempt from Pod Security through Ichor.
+crds:
+  enabled: true
+csi:
+  installCsiOperator: true
+monitoring:
+  enabled: true
