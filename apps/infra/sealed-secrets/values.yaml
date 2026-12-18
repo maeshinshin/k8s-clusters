@@ -1,0 +1,9 @@
+# sealed-secrets 2.22.0 (controller v0.41.2).
+# kubeseal looks for a controller named "sealed-secrets-controller" in kube-system
+# by default; matching that means no --controller-name/--controller-namespace flags.
+fullnameOverride: sealed-secrets-controller
+metrics:
+  serviceMonitor:
+    enabled: true
+    labels:
+      release: kube-prometheus-stack
