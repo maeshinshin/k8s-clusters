@@ -4,3 +4,7 @@ resources:
   - argocd-app.yaml
   - cilium-lb-app.yaml
   - kube-prometheus-stack-app.yaml
+  - rook-ceph-app.yaml
+  - ceph-csi-drivers-app.yaml
+  - rook-ceph-cluster-app.yaml
+  - ceph-dashboards-app.yaml

@@ -1,0 +1,6 @@
+crds:
+  enabled: true
+csi:
+  installCsiOperator: true
+monitoring:
+  enabled: true
