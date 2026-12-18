@@ -15,6 +15,9 @@ spec:
     - https://prometheus-community.github.io/helm-charts
     - https://bitnami.github.io/sealed-secrets
     - https://kyverno.github.io/kyverno
+    - https://kubescape.github.io/helm-charts
+    - https://aquasecurity.github.io/helm-charts
+    - https://falcosecurity.github.io/charts
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
@@ -28,6 +31,12 @@ spec:
       namespace: cdi
     - server: https://kubernetes.default.svc
       namespace: kyverno
+    - server: https://kubernetes.default.svc
+      namespace: kubescape
+    - server: https://kubernetes.default.svc
+      namespace: trivy-system
+    - server: https://kubernetes.default.svc
+      namespace: falco
     - server: https://kubernetes.default.svc
       namespace: kube-system
     - server: https://kubernetes.default.svc

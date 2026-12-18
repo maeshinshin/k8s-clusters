@@ -1,0 +1,40 @@
+# trivy-operator 0.39.0 (Trivy Operator 0.37.0).
+
+# Reports on: vulnerabilities, config audit, RBAC assessment, exposed secrets,
+# not infra assessment: Talos has no /etc/systemd, and the node-collector
+# container cannot start there ("mkdir /etc/systemd: read-only file system").
+operator:
+  vulnerabilityScannerEnabled: true
+  configAuditScannerEnabled: true
+  rbacAssessmentScannerEnabled: true
+  exposedSecretScannerEnabled: true
+  infraAssessmentScannerEnabled: false
+  clusterComplianceEnabled: true
+  # Per-report severity counts as Prometheus metrics.
+  metricsFindingsEnabled: true
+  # Scan through the chart's Trivy server (ClientServer mode). In Standalone
+  # mode the containers of one scan Job share one filesystem cache and fail
+  # with "cache may be in use by another process", so multi-container
+  # workloads got no report. The server's 5Gi DB volume uses ceph-block.
+  builtInTrivyServer: true
+  # Two scan jobs at once (default 10): the three nodes also run the workloads.
+  scanJobsConcurrentLimit: 2
+
+# Only the two compliance specs asked for (the chart also ships pss-baseline
+# and pss-restricted; Kyverno covers PSS).
+compliance:
+  specs:
+    - k8s-cis-1.23
+    - k8s-nsa-1.0
+
+serviceMonitor:
+  enabled: true
+  labels:
+    release: kube-prometheus-stack
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 512Mi

@@ -1,0 +1,42 @@
+# kubescape-operator 1.43.0.
+clusterName: talos-cluster01
+
+# Frameworks every scheduled scan runs: CIS Kubernetes benchmark, NSA/CISA
+# hardening guide, MITRE ATT&CK for containers.
+defaultFrameworks:
+  - cis-v1.10.0
+  - nsa
+  - mitre
+
+# The chart's default ("template") generates its webhook/storage certificates
+# with genSignedCert at render time, so Argo CD sees a new certificate on every
+# refresh and the app never settles. initContainer makes them at runtime once.
+certificates:
+  strategy: initContainer
+
+persistence:
+  storageClass: ceph-block
+
+capabilities:
+  # Configuration scanning (the three frameworks above) and image
+  # vulnerability scanning: both on, as asked.
+  configurationScan: enable
+  vulnerabilityScan: enable
+  nodeScan: enable
+  # Runtime detection OFF: Falco is the runtime detector here. Two eBPF
+  # detectors on one node double the load and the alerts, and a clean
+  # Kubescape vs Falco comparison needs one job each. The node-agent still runs
+  # for SBOMs and relevancy (it reports which vulnerable packages are actually
+  # loaded), which is the Kubescape feature worth comparing with Trivy.
+  runtimeDetection: disable
+  malwareDetection: disable
+  # Kyverno is the admission layer; do not run a second admission webhook.
+  admissionController: disable
+
+# No Prometheus scrape. Every /v1/metrics request runs a full configuration
+# scan (2-3 minutes here, every 200 s), and Kubescape 4.0.23 fails every scan
+# after the first with "Forbidden Container Registries: empty list of
+# controls", so the target answers 500. Results are in the CRs instead.
+kubescape:
+  serviceMonitor:
+    enabled: false

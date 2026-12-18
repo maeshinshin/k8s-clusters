@@ -1,0 +1,41 @@
+# falco 9.2.2 (Falco 0.45.2) with its bundled falcosidekick 0.14.x.
+
+# Talos has no kernel headers and no module loader, so only the modern eBPF
+# probe works. Set explicitly instead of "auto" so a wrong guess fails loudly.
+driver:
+  kind: modern_ebpf
+
+# Prometheus endpoint of Falco itself.
+metrics:
+  enabled: true
+serviceMonitor:
+  create: true
+  labels:
+    release: kube-prometheus-stack
+grafana:
+  dashboards:
+    enabled: true
+
+falcosidekick:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+  grafana:
+    dashboards:
+      enabled: true
+  webui:
+    enabled: true
+    # One UI replica is plenty; the chart default of 2 doubles the Redis load.
+    replicaCount: 1
+    # The chart default login is admin:admin. Empty here; the real
+    # FALCOSIDEKICK_UI_USER=<user>:<password> comes from a Secret made by hand
+    # so it is not in git.
+    user: ""
+    existingSecret: falcosidekick-ui-credentials
+    # ClusterIP only: reach it with kubectl port-forward.
+    service:
+      type: ClusterIP
+    redis:
+      storageClass: ceph-block

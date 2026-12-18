@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kubescape
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "9"
+spec:
+  project: infra
+  sources:
+    - repoURL: https://kubescape.github.io/helm-charts
+      chart: kubescape-operator
+      targetRevision: 1.43.0
+      helm:
+        valueFiles:
+          - $values/apps/infra/kubescape/values.yaml
+    - repoURL: https://github.com/maeshinshin/k8s-clusters.git
+      targetRevision: HEAD
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kubescape
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+      - CreateNamespace=true
+    # node-agent needs eBPF and host paths, which baseline Pod Security refuses.
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
