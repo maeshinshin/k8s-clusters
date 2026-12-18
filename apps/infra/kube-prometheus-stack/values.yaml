@@ -1,0 +1,79 @@
+# kube-prometheus-stack 96.8.1 on a 3-node Talos cluster.
+namespaceOverride: monitoring
+
+# Cilium replaces kube-proxy, so there is nothing to scrape.
+kubeProxy:
+  enabled: false
+
+# Talos runs these on the control planes; Ichor's spec.controlPlaneMetrics opens
+# them to the pod/node CIDRs. Ports: controller-manager 10257 and scheduler
+# 10259 over https with a bearer token (the chart's default), etcd 2381 over http.
+# Control-plane node IPs: talos01-03.
+kubeControllerManager:
+  enabled: true
+  endpoints: &cp [192.168.0.201, 192.168.0.202, 192.168.0.203]
+  service:
+    port: 10257
+    targetPort: 10257
+  serviceMonitor:
+    https: true
+kubeScheduler:
+  enabled: true
+  endpoints: *cp
+  service:
+    port: 10259
+    targetPort: 10259
+  serviceMonitor:
+    https: true
+kubeEtcd:
+  enabled: true
+  endpoints: *cp
+  service:
+    port: 2381
+    targetPort: 2381
+
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    retentionSize: 25GB
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: ceph-block
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 30Gi
+    # Pick up every ServiceMonitor, PodMonitor, Probe, ScrapeConfig and rule,
+    # not only those labelled for this release.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    probeSelectorNilUsesHelmValues: false
+    scrapeConfigSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+
+alertmanager:
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: ceph-block
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 1Gi
+
+grafana:
+  # Created by hand at bootstrap; keys admin-user, admin-password.
+  admin:
+    existingSecret: grafana-admin
+  persistence:
+    enabled: true
+    storageClassName: ceph-block
+    size: 5Gi
+  service:
+    type: LoadBalancer
+    annotations:
+      lbipam.cilium.io/ips: 192.168.0.65
+  # The chart's default sidecar already loads ConfigMaps labelled
+  # grafana_dashboard=1 from every namespace; apps/infra/ceph-dashboards uses it.

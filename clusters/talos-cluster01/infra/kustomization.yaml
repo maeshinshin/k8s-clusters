@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - argocd-app.yaml
   - cilium-lb-app.yaml
+  - kube-prometheus-stack-app.yaml
