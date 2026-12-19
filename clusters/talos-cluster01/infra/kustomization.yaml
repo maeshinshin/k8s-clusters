@@ -17,3 +17,4 @@ resources:
   - trivy-operator-app.yaml
   - falco-app.yaml
   - authentik-app.yaml
+  - metrics-server-app.yaml

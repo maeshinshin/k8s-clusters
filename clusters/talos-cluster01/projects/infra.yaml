@@ -19,6 +19,7 @@ spec:
     - https://aquasecurity.github.io/helm-charts
     - https://falcosecurity.github.io/charts
     - https://charts.goauthentik.io
+    - https://kubernetes-sigs.github.io/metrics-server/
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
