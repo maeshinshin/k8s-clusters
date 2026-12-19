@@ -5,3 +5,4 @@ resources:
   - require-requests-limits.yaml
   - add-default-deny-networkpolicy.yaml
   - verify-ichor-images.yaml
+  - restrict-tunnel-exposed.yaml

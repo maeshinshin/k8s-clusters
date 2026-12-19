@@ -1,0 +1,29 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-tunnel-exposed
+  annotations:
+    policies.kyverno.io/title: Restrict the tunnel-exposed label
+    policies.kyverno.io/category: Multi-Tenancy
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/minversion: 1.19.1
+spec:
+  validationActions: [Deny]
+  failurePolicy: Ignore
+  evaluation:
+    background:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ['']
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  validations:
+    - expression: >-
+        !has(object.metadata.labels) || !('tunnel-exposed' in object.metadata.labels) ||
+        namespaceObject.metadata.name in ['monitoring', 'argocd', 'ichor-system', 'authentik']
+      message: >-
+        The tunnel-exposed label is only allowed in the monitoring, argocd,
+        ichor-system and authentik namespaces.
