@@ -7,9 +7,6 @@ configOverride: |
   [global]
   mon_target_pg_per_osd = 64
   mon_max_pg_per_osd = 256
-  # shortcut: Talos syncs to time.cloudflare.com and the mons sit 35-65 ms apart,
-  # over the 50 ms default; drop this once the nodes use a LAN NTP server.
-  mon_clock_drift_allowed = 0.1
 
 toolbox:
   enabled: true
