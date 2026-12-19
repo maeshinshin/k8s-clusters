@@ -24,6 +24,9 @@ spec:
       namespace: argocd
     - server: https://kubernetes.default.svc
       namespace: monitoring
+    # node-exporter, apart from the restricted monitoring namespace.
+    - server: https://kubernetes.default.svc
+      namespace: monitoring-node
     - server: https://kubernetes.default.svc
       namespace: rook-ceph
     - server: https://kubernetes.default.svc
