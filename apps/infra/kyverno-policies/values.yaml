@@ -11,7 +11,7 @@ vpolExclude:
     - rook-ceph
     - kubevirt
     - cdi
-    - monitoring
     - kubescape
     - trivy-system
     - falco
+    - monitoring-node
