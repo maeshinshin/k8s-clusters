@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: tunnel-token
+  namespace: cloudflared
+spec:
+  encryptedData:
+    token: AgACZdIVtKkkKyaoWMUAZ3zkWQ175DtJ02ANRJuBhEbq0PvrfORqtmMPQ/M0pc992Q2+N+S+LR+UfQb36AKyqjgCciFjmSBuZfsnsEV8hE4kgffkC7MowGAt8deWcsK836o/oozdBph768qfY/wNw4TNHFWAhMCEiCPlMo6FG1YG7aJcnqg5ambMGr6xBN9h/+NcD8FRhVSvftPdSulPzsLBun9FjwVpUh/G9GPWeWRce0d575W/HcgPffF0YHUXHR2+hUcNGjEef+Bm0LGn9KCI2xFdMOF7yZaew7xSW1IdAK/hDZd32lT3mUAp+G4qm9PXN6549TRFb7dBlwdbhDGfwSp6jcMjBVhCt8z3Yct7WKR5K5dhcbZhtbmr/AYIWtYIFxv33Cj6sOrCy5iogyysskjj0/4e1imCZpxfw5gAEmv9HYosznJEsV5sLnTwcMRr8dQ1XIbrkUXIqCqWTKoIIPgcozaDkdaezvV4muiiRm+l2qw2RwHq1luGyn6gHdZSOPFDXnhZmY2e0ct6KYtUGQGbke7FwmY/Nz4LqqUPtqrWU1ZxtWOPxgetc7d1citRLAsS3HcfvQY/s5sTYtLApHXtU1d3fp54CTvIxHcso3ZShQ5hLVUBh/8utpi9QCUhvdOVFrhL8tQvQ9HNdAEqWkyHCii+N71+7e9rIzBEz9EoXiOTenCG1sPt4dvYdT8cm1UJT7fsBt9f97sXpc3G5248RAEy8Ciyzp9GTaPf7gtz6snbKEH4DoZqR4hHQeWur+m1d+PdoPo85vyA8jfFooki3lpQiZnFk5ZDtp8l9cbz3JHgBR3ROFmY4/KodZK5xqj5zggJ4VbT+VCRiDeR861tfV34vXHS9PIt4cC9F/jPe7NIzwAdtdaTPXK5+sHRjXdfU/6/AnTmu04iKXtN550uU5KMYxxEeJlErHSR3EQ2poHa+ImE5MU5PyucQw6A4Ci/AtgPwmdv9vS+Ss52JpKjn4V+t5gCqmNxaLcWk1muoXZuprXAS3qCFJP+xh0=
+  template:
+    metadata:
+      name: tunnel-token
+      namespace: cloudflared
+    type: Opaque

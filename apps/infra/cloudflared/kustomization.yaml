@@ -5,3 +5,4 @@ resources:
   - deployment.yaml
   - gateway.yaml
   - cnp.yaml
+  - sealed-tunnel-token.yaml
