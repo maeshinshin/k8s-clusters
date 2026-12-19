@@ -13,15 +13,16 @@ validationFailureAction: Audit
 # creation on a cluster whose control planes are also its workers.
 failurePolicy: Ignore
 
-# Namespaces that run privileged on purpose (Talos exempts the first four from
-# Pod Security; the others carry the privileged label in their Application).
+# Namespaces that run privileged on purpose: kube-system and the three Ichor
+# exempts from Pod Security, and those whose Application or manifest carries
+# the privileged label.
 vpolExclude:
   excludeNamespaces:
     - kube-system
     - rook-ceph
     - kubevirt
     - cdi
-    - monitoring
     - kubescape
     - trivy-system
     - falco
+    - monitoring-node
