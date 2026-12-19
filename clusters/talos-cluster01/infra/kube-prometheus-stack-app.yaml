@@ -31,7 +31,9 @@ spec:
     syncOptions:
       - ServerSideApply=true
       - CreateNamespace=true
-    # node-exporter needs host access, which Talos's default baseline Pod Security refuses.
+    # node-exporter, the one part that needs host access, runs in monitoring-node.
     managedNamespaceMetadata:
       labels:
-        pod-security.kubernetes.io/enforce: privileged
+        pod-security.kubernetes.io/enforce: restricted
+        pod-security.kubernetes.io/audit: restricted
+        pod-security.kubernetes.io/warn: restricted

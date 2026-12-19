@@ -5,6 +5,11 @@ namespaceOverride: monitoring
 kubeProxy:
   enabled: false
 
+# node-exporter is the one part that needs host access; it gets its own
+# privileged namespace (monitoring-node.yaml) so monitoring can be restricted.
+prometheus-node-exporter:
+  namespaceOverride: monitoring-node
+
 # Talos runs these on the control planes; Ichor's spec.controlPlaneMetrics opens
 # them to the pod/node CIDRs. Ports: controller-manager 10257 and scheduler
 # 10259 over https with a bearer token (the chart's default), etcd 2381 over http.
@@ -64,6 +69,10 @@ alertmanager:
               storage: 1Gi
 
 grafana:
+  # The root init container that chowns the volume breaks restricted Pod
+  # Security; fsGroup (472, the chart's default) already sets the ownership.
+  initChownData:
+    enabled: false
   # Created by hand at bootstrap; keys admin-user, admin-password.
   admin:
     existingSecret: grafana-admin

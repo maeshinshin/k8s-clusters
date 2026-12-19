@@ -1,0 +1,8 @@
+# node-exporter needs host namespaces, hostPort and hostPath, so it runs apart
+# from the rest of the stack, which stays restricted.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring-node
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
