@@ -18,3 +18,4 @@ resources:
   - falco-app.yaml
   - authentik-app.yaml
   - metrics-server-app.yaml
+  - etcd-backup-app.yaml
