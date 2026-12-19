@@ -13,5 +13,5 @@ spec:
         namespaces:
           from: Selector
           selector:
-            matchLabels:
-              kubernetes.io/metadata.name: whoami-test
+            matchExpressions:
+              - {key: kubernetes.io/metadata.name, operator: In, values: [monitoring, argocd, ichor-system, authentik]}
