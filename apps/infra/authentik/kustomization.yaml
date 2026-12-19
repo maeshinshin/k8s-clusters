@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - sealed-authentik-postgresql.yaml
   - sealed-authentik-secrets.yaml
+  - sealed-r2-backup.yaml
+  - postgresql-backup.yaml
