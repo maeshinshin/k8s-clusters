@@ -5,9 +5,9 @@
 # baseline + restricted. The chart applies the restricted set on top of baseline.
 podSecurityStandard: restricted
 
-# Audit: violations show up in PolicyReports and metrics, nothing is refused.
-# Move to Enforce per policy only after the reports are clean.
-validationFailureAction: Audit
+# Enforce: a pod that breaks restricted is refused outside the excluded
+# namespaces below. The reports were clean before this was raised.
+validationFailureAction: Enforce
 
 # If the Kyverno webhook is down, let pods through. Fail would block every pod
 # creation on a cluster whose control planes are also its workers.
