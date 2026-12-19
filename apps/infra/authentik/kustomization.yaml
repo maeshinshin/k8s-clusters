@@ -1,6 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# SealedSecrets only; the chart values sit next to this file.
+# SealedSecrets and the database backup; the chart values sit next to this file.
 resources:
   - sealed-authentik-postgresql.yaml
   - sealed-authentik-secrets.yaml
+  - sealed-r2-backup.yaml
+  - postgresql-backup.yaml
