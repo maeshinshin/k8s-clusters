@@ -21,7 +21,21 @@ postgresql:
       storageClass: ceph-block
       size: 8Gi
 
+# Restricted Pod Security. The bundled PostgreSQL already meets it with the
+# subchart's defaults. The image's user is authentik (1000); runAsUser makes
+# runAsNonRoot checkable by the kubelet.
 server:
+  securityContext: &podSecurityContext
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  containerSecurityContext: &containerSecurityContext
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
   service:
     type: LoadBalancer
     annotations:
@@ -32,3 +46,7 @@ server:
       enabled: true
       labels:
         release: kube-prometheus-stack
+
+worker:
+  securityContext: *podSecurityContext
+  containerSecurityContext: *containerSecurityContext
