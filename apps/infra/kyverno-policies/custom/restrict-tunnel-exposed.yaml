@@ -23,7 +23,7 @@ spec:
   validations:
     - expression: >-
         !has(object.metadata.labels) || !('tunnel-exposed' in object.metadata.labels) ||
-        namespaceObject.metadata.name in ['monitoring', 'argocd', 'ichor-system', 'authentik']
+        namespaceObject.metadata.name in ['monitoring', 'argocd', 'ichor-system', 'authentik', 'whoami']
       message: >-
         The tunnel-exposed label is only allowed in the monitoring, argocd,
-        ichor-system and authentik namespaces.
+        ichor-system, authentik and whoami namespaces.

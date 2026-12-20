@@ -14,4 +14,4 @@ spec:
           from: Selector
           selector:
             matchExpressions:
-              - {key: kubernetes.io/metadata.name, operator: In, values: [monitoring, argocd, ichor-system, authentik]}
+              - {key: kubernetes.io/metadata.name, operator: In, values: [monitoring, argocd, ichor-system, authentik, whoami]}
