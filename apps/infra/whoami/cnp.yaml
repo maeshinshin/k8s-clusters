@@ -1,0 +1,13 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: whoami-from-gateway
+  namespace: whoami
+spec:
+  endpointSelector:
+    matchLabels: {app: whoami}
+  ingress:
+    - fromEntities: [ingress]
+      toPorts:
+        - ports:
+            - {port: "8080", protocol: TCP}

@@ -20,3 +20,4 @@ resources:
   - metrics-server-app.yaml
   - etcd-backup-app.yaml
   - cloudflared-app.yaml
+  - whoami-app.yaml
