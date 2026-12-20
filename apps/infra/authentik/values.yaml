@@ -13,6 +13,8 @@ postgresql:
       size: 8Gi
 
 server:
+  podLabels:
+    tunnel-exposed: "true"
   securityContext: &podSecurityContext
     runAsNonRoot: true
     runAsUser: 1000
