@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: split-dns-from-authentik
+  namespace: split-dns
+spec:
+  endpointSelector:
+    matchLabels: {app: split-dns}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: authentik
+            app.kubernetes.io/name: authentik
+            app.kubernetes.io/component: server
+            app.kubernetes.io/instance: authentik
+      toPorts:
+        - ports:
+            - {port: "1053", protocol: UDP}
+            - {port: "1053", protocol: TCP}

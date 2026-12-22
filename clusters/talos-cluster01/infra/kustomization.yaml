@@ -22,3 +22,4 @@ resources:
   - cloudflared-app.yaml
   - whoami-app.yaml
   - cert-manager-app.yaml
+  - split-dns-app.yaml
