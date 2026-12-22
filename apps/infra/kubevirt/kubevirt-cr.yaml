@@ -12,6 +12,10 @@ spec:
     developerConfiguration:
       featureGates: []
     imagePullPolicy: IfNotPresent
+    seccompConfiguration:
+      virtualMachineInstanceProfile:
+        customProfile:
+          runtimeDefaultProfile: true
   customizeComponents: {}
   imagePullPolicy: IfNotPresent
   workloadUpdateStrategy: {}
