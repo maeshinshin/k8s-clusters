@@ -21,3 +21,4 @@ resources:
   - etcd-backup-app.yaml
   - cloudflared-app.yaml
   - whoami-app.yaml
+  - cert-manager-app.yaml

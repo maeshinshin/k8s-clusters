@@ -20,6 +20,7 @@ spec:
     - https://falcosecurity.github.io/charts
     - https://charts.goauthentik.io
     - https://kubernetes-sigs.github.io/metrics-server/
+    - https://charts.jetstack.io
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
@@ -47,6 +48,10 @@ spec:
       namespace: cloudflared
     - server: https://kubernetes.default.svc
       namespace: whoami
+    - server: https://kubernetes.default.svc
+      namespace: cert-manager
+    - server: https://kubernetes.default.svc
+      namespace: split-dns
     - server: https://kubernetes.default.svc
       namespace: kube-system
     - server: https://kubernetes.default.svc
