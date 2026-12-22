@@ -9,7 +9,7 @@ spec:
     matchLabels: {app: whoami}
   template:
     metadata:
-      labels: {app: whoami, tunnel-exposed: "true"}
+      labels: {app: whoami}
     spec:
       automountServiceAccountToken: false
       securityContext:
