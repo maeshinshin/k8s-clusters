@@ -26,7 +26,7 @@ spec:
         !(object.metadata.name in [
           'default', 'kube-system', 'kube-public', 'kube-node-lease',
           'cilium-secrets', 'argocd', 'monitoring', 'rook-ceph', 'kubevirt', 'cdi',
-          'kyverno', 'kubescape', 'trivy-system', 'falco', 'authentik', 'ichor-system'
+          'kyverno', 'kubescape', 'trivy-system', 'falco', 'authentik', 'ichor-system', 'cert-manager'
         ])
   variables:
     - name: targetNs
