@@ -51,3 +51,12 @@ server:
 worker:
   securityContext: *podSecurityContext
   containerSecurityContext: *containerSecurityContext
+  volumes:
+    - name: web-tls
+      secret:
+        secretName: authentik-web-tls
+        optional: true
+  volumeMounts:
+    - name: web-tls
+      mountPath: /certs/web
+      readOnly: true
