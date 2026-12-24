@@ -59,6 +59,35 @@ alertmanager:
               storage: 1Gi
 
 grafana:
+  podLabels:
+    tunnel-exposed: "true"
+  deploymentStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  dnsPolicy: None
+  dnsConfig:
+    nameservers:
+      - 10.111.255.200
+    searches:
+      - monitoring.svc.cluster.local
+      - svc.cluster.local
+      - cluster.local
+    options:
+      - name: ndots
+        value: "5"
+  envFromSecrets:
+    - name: grafana-external
+      optional: true
+  grafana.ini:
+    auth.generic_oauth:
+      name: authentik
+      scopes: openid profile email
+      use_pkce: true
+      allow_sign_up: true
+      role_attribute_path: contains(groups[*], 'grafana-admins') && 'Admin' || contains(groups[*], 'grafana-viewers') && 'Viewer'
+      role_attribute_strict: true
   initChownData:
     enabled: false
   admin:
