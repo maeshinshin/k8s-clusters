@@ -24,3 +24,4 @@ resources:
   - cert-manager-app.yaml
   - split-dns-app.yaml
   - sops-manifest-operator-app.yaml
+  - encrypted-manifests-app.yaml
