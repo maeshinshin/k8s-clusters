@@ -12,13 +12,15 @@ metadata:
       and an allow-dns policy. Application teams add their own allow rules.
 spec:
   evaluation:
+    generateExisting:
+      enabled: true
     synchronize:
       enabled: true
   matchConstraints:
     resourceRules:
       - apiGroups: [""]
         apiVersions: ["v1"]
-        operations: ["CREATE"]
+        operations: ["CREATE", "UPDATE"]
         resources: ["namespaces"]
   matchConditions:
     - name: not-a-system-or-platform-namespace
