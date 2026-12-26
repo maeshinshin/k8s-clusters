@@ -7,3 +7,4 @@ resources:
   - httproute-argocd.sops.yaml
   - httproute-authentik.sops.yaml
   - httproute-grafana.sops.yaml
+  - httproute-proxy-apps.sops.yaml

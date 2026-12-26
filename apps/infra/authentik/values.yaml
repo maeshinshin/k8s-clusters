@@ -58,6 +58,8 @@ worker:
         name: authentik-grafana-oidc
     - secretRef:
         name: authentik-argocd-oidc
+    - secretRef:
+        name: authentik-proxy-urls
   securityContext: *podSecurityContext
   containerSecurityContext: *containerSecurityContext
   volumes:

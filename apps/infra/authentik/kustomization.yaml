@@ -5,6 +5,7 @@ resources:
   - sealed-authentik-secrets.yaml
   - sealed-authentik-grafana-oidc.yaml
   - sealed-authentik-argocd-oidc.yaml
+  - sealed-authentik-proxy-urls.yaml
   - sealed-r2-backup.yaml
   - postgresql-backup.yaml
 generatorOptions:
@@ -15,3 +16,4 @@ configMapGenerator:
     files:
       - grafana.yaml=blueprint-grafana.yaml
       - argocd.yaml=blueprint-argocd.yaml
+      - proxy.yaml=blueprint-proxy.yaml
