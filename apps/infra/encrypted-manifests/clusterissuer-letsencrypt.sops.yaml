@@ -1,0 +1,80 @@
+apiVersion: sops.maeshin.dev/v1alpha1
+kind: SopsManifest
+metadata:
+    name: letsencrypt
+    namespace: cert-manager
+spec:
+    decryption:
+        age:
+            keyRef:
+                namespace: sops-manifest-operator-system
+                name: age-key
+                key: keys.txt
+    adopt: true
+manifest:
+    apiVersion: cert-manager.io/v1
+    kind: ClusterIssuer
+    metadata:
+        name: letsencrypt
+    spec:
+        acme:
+            server: https://acme-v02.api.letsencrypt.org/directory
+            email: ENC[AES256_GCM,data:yrUGDg1231HFJYo3yjji2FW3jtSLng==,iv:5glmf+jD8THRifs4UPl8K+X9wSSFdEIO1PfnbZCMc64=,tag:7Bo3ZiyoNIcI+maW5xaYOg==,type:str]
+            privateKeySecretRef:
+                name: letsencrypt-account-key
+            solvers:
+                - selector:
+                    dnsZones:
+                        - ENC[AES256_GCM,data:cv//Uik1rCTPkzY=,iv:W0niBfJcQ1W4QToGCgUyJf9Z7lVHXLZdSYvYjCDjXnQ=,tag:egsCNcfMaIzhP13mYOnH9Q==,type:str]
+                  dns01:
+                    cloudflare:
+                        apiTokenSecretRef:
+                            name: cloudflare-api-token
+                            key: api-token
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IG1sa2VtNzY4eDI1NTE5IGQzWFBSME5n
+            OTVNdGxuYVZsSWRkUUZJSm9VaHF2cStUU0l2ZzIzNkxvUmQxWEJoSUNwc0lsVW95
+            TnJoQUdYQ2s0VktOaERqWC9mQWFHSHd3cXRxdEJGVExWVmRSK09pajk4MGF3eEQr
+            WjRtOTJVYmVndEtVbmtKQUJXQlBWNzRhTEowd1VsVFozaTQvajkzbWxBaStLck8z
+            WG93M1pRQVFFUkR0ZHF6QW1TTFFtUGlYSGZxNU9oQ3ZxN2ZBaFhNZEkzaXpoZE5u
+            cEhJRmUwVjBmSDgwNEdRcExzbFFPY2NsckFOVGdEZUtmYWRYK1h0a3BCeFlZUFRC
+            MW1hQUg5WWdNcHNjU05JMml2L1VRVmhHQUNJTEE0eUxLOWVKWUVIdDVRRnFRenJa
+            Y2dqNXd4OGdZZnAyK2FIMHovL1lYNFdDUy9XZ3BYY0hnRTV1NWVWOHZaK1lVS1FZ
+            WHVpMGE1d0pqT2x0RGZyVXh3TlBmZS9KSzZCSkl4WkVOT2RKeFBaODkwWGlNWENk
+            R2hpVnc4bld2YWFwUjRIaEphSEIrWlhzVnd0UmJXN3RFRExZYWtFT0VmSnpwOGNp
+            dlo0eE5Dc1h1Ykd5ZWFQaXoxblFLeVFGTWo0QjM0V0VCSkZYSXZWaHV2NTBJVzg4
+            QklDeVlnRGtreWM5a2dMK0ttOGlZcGthSWxuamhwZ3cwTzMySm40T1JMUU5CTG1H
+            UWxwRkFPQjAzZEJkcDQyQjJvWFFUdzd0aE4xM0NaWEloSmZYWnRhVEJjcGQ0cVdk
+            WjArMkxZT25KaitoY29CRUxDdWJuUVo2UzZVSFdlUUJwNjNaNVphOFBubW9aSUlu
+            U2YrQVIwNzhLZHh1c1NvWU5Cd1FDcmk5MWpJYnNCR3dNdUJHbVJxNkxOMlJ6Vit3
+            NHB2T09lNjl0bVMxM3pkWlFtYWpmcmx6bE8xYkczckdVa0RxVCtaME5BcHVVb1dR
+            cFczY3RkMlJpYXRwMHVPVGk4WEdvSFEwaWNHUWx6QjFIVWE2d29qR2J3eEVkMWVu
+            VXRaZUJPaE0zU2hxZkVrK2wzaElqMXMwVExDZU5BUllKcVVLbWs1TURoOERsc1VS
+            U1ZBOGdSNzJHWHZNL1NvNHRjWjBnZXJjSjR3MDBpMWNwL3JYRFFYY3J1eGpDdXBj
+            U0FvNm0rcTA2bHNFWm14cHpIQzNiVWptMkJycE45U3RiRHVTbGJ1Ykc3eHliT1l6
+            UVBONCtMYmZXbHdWcnNOMHZkTVdsQkJPQWZqdnNwU21hT2JaVEpQdm9JMTIvUmRZ
+            WFJLcXZabWtoeGtpS0NsekZBZXBpamlGazN2UGRqTi9wMkVvQlFnNkIyYTdTalFj
+            MjQ5Rm5CTVVuZTlQb0o1N043TmxjdSt5eGtWOXBYd1dIWHZhczdCa0F0akR2RWM3
+            TzVCdmx1NGxmdFBMaC8ybkFOOGNjUW1lbUdKL1VGY3MwZi8rRzRJRklhZ0lBLzZS
+            eThpWWN6OEJZamhRT2tuQ2M4YUczK0Vma2lsSkYra2J5Q1dLaHVFa25RWkpGSGlk
+            SlVHWTBYN3I0b2Y0Q2pEMkd4MkVPZlRJTWhwb2E3cGdndTBRN0N4c3ZyTmhLTE45
+            WURjZ2VDeWxsT2ZNcnk4ZmF2d01LMGVOSjlxbGRmYkppTnl6cnFIZjNzdG43WFZQ
+            VmtSaVdNQ3Z1TlRjWUtodGJOR2RXcXhMNmRPakVDeStmV1pwaU1LMVpRcVVndWw4
+            SU8yMmQ2eE5tbWd0NGY0NVo2RTJDZFg3VnQzc1I0RHMvQXByRGZWK0xTR3Q0aitP
+            ZEwzY0p3QkQzNzUyd3J6N3M0RG94UGZMd3c5WjhBVVROYmJub2R6WUhhVG9wMXFr
+            bXlSQTBVYW9TYUl0Q1pmbm9aMEtlQnQ3a2c0d2dLcGEzZ3B1Y2FQQURrVGpJd2Iy
+            aXN4cjRKWGxjcjdJV295VnhITjQ1Q2lQSTZBUFJzQ2dkYlY3NUR1Qk93ckNCZwpz
+            NkJoY0txcWNRZCsxQ1Z0VjgyS3NtSjdnY2l6MStPUmhHNzFSNmVqSlM4Ci0tLSBw
+            S29FS2JiaktuaEo1dXRqR1dSTk5RSENnSkVIeXNrVi9pTkVHeDdjVHVFCkBVkGxf
+            /tJeMDabBrdma3ssWLOY74azb5xMRXH99JNqBpJaX8jiZyvDpMWXFlBwk0AJwVnC
+            0Pb7o9rYxXLhlMM=
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1pq1da6n3ww6c8pwv0vh02njvf3qlkuknpqhzxguh9kz2n9djetq0knf3key8a4yh84rtsqapwaprvnc29r5gnfj2f2k6ud2ckvyc4df35d25jvan2pwl23hls47q6f9whykdlctdn7s8fkce5qyrgepxsqyk7fr4tsnmxg9ffu3hkrjzhpkkfvv59wurv8wh4ujvlwqe0wvk48lw9u47auhrq3gkhzxrjx20aqjjd0yct9lx2mfr8dx2ek4h4q7ckhelsgmgdw94kt6v5wz0rcst2tfkq5kug62cstzj563kgmmkmx42fadzue2uvjz92gvxpqvs0jen294v2nqmdmtew5xvtlctvhjmzc7xd3qz4q6qlr602cj5vftxu97xdehls54n3ezv3amkdegusppyvy6v5v5tnjqet3nzddqr3tk59nmwrnf6u4qggd8q6ce65vy4cft5qnuval4hsjkyr3jnyav4zcyvsdhhdgqg5ucdvpwey325nxdxwqtll8s3nxkz6unkw2ysj5pewe4uufeg4nywnnnfjy2z3zj6syjm8s49653rr876z40u9fy3t5e0svcrvr024awcq57ven7en3t97tpjngsjd5t4d4cud4hl0y5tqxzvc2qjywufyaaw9ack75m4k45qwewhw3stg6hsakgavt6keme50w9sn5luequs6zd5s4s4xkytdxueqygldzk8ys3acgjgzwkfrk7ey5rwuj9u42wzmdp5azm5lh9qghzkdvxfyssu7c6sasjf2aqhfr2we53sws6ns6z9kc8weczr9fjq9mtkg6lc5ppd6yt24afd2uk2eqhfqrrnvgjnfmvccm8ydx87dych9q3v4axtj6jzd4jkrtfg5k0zpale9vqx3mqj2hhcjqvsjp3g232jkujdgwsy4at026s74mdkcsczaezwaq30k87vn9gys9xxsd6qc6jfgl4ddftyv5c8sas9xgaxa3z5t76et7vjlvtf20xw5nlqd3gg7nky5vl24v7lswt86nj9gs6gkmtk2mkv5067v2x2f6pdzqymf5f4mqvk462sk8k72p9uwekc7rpec7lzdhq3sw6dcaf56ejge0yt57hx4dwuj2659234nsse2x6pztxchrnkjdsj2x8gn59sh3ynp89n0t8rdh39zstvyduyjxhs3syx52qfgr6v2tdhje3jnfp5x4wxfypje880yua8urknfcj0hl883lptjup2f578vzn492yka9v56rqjp6l4zr097vhe9z9tkzcr34j5es5x7mhlcspa3yr8rgwxl5wsv0gxsmgkmzh94pjsq00gmursa9vty2zez94u0y894q55w74jh9h7yuez3zxjjhujnw9wr5wz39csw4prep574hkhuq958hgffugyfadq572327zgq3cw4npryqdg4uycxe2r7vrp0myfyydv5a4aefk3qagkaykh96ee8hqq8q3dqy354cxpleysuqwcdkw7uugyhpakndfrs73890ujn8cvc4hrc3k09tj2n2gj6ac4zspyqndqvpudru3r43rdzezqdf9qu0s04gu6gjun596hcf8gvss7vc6avwt5rzh2su9t54vw67u89d9ceuhphqr57uqy58sftm2fvrljxykz8tepw7j3ymzggh4rytgwe69cxe2hm3vr7ckc3zn8jhyfrytv5mtm4fsszefjf5kgagqtx6zdcz87c5cgee9gzt8mzqgnsf2r7e9u2l4numyxezz59pqwf7vf6ajf36cvf8nzqxjse0psyp2rlepdpng9ezhzfpvzq60rc3grfng2wsycvs3jgad5sjxzucfh04eqhchptt0k5ekhqkf5h7qgn3fr09tkwqyn8e33nkk5dqqw8my2dkcv3g4v5kyjhyauvu2hm250nwepkl2ynh8wgy89cy9gvs0zfyf
+    encrypted_regex: ^(data|stringData|hostnames|dnsNames|dnsZones|email)$
+    lastmodified: "2026-12-26T03:04:19Z"
+    mac: ENC[AES256_GCM,data:HKJC1A8/ezPueds8U6wBpKBqtZ68QxF3GeX/Oq1g/89T6IwLsG4Sarp+yHBpIR+SGtsagHQyB/iRIKn8lKLYiOEbZvEzqtFm29WnMZS2NFMdzOaaswBqjYzT28NSgT/l9YnT0Kz5r8cBTI0GWOQOLdltTf5Tz3D+PlUOEvrvRR8=,iv:hD5vQxYPbi0gd6Za8uXZIoU21ufcOKcPXelg/YLdaC0=,tag:u2e439Vd6g2y99/tYIQvOg==,type:str]
+    mac_only_encrypted: true
+    version: 3.13.3
