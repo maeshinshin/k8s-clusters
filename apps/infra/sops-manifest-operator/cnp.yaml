@@ -1,0 +1,20 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: sops-manifest-operator-apiserver
+  namespace: sops-manifest-operator-system
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: sops-manifest-operator
+      control-plane: controller-manager
+  ingress:
+    - fromEntities: [kube-apiserver, host, remote-node]
+      toPorts:
+        - ports:
+            - {port: "9443", protocol: TCP}
+  egress:
+    - toEntities: [kube-apiserver]
+      toPorts:
+        - ports:
+            - {port: "6443", protocol: TCP}

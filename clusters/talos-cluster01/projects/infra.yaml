@@ -21,6 +21,7 @@ spec:
     - https://charts.goauthentik.io
     - https://kubernetes-sigs.github.io/metrics-server/
     - https://charts.jetstack.io
+    - ghcr.io/maeshinshin/charts
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
@@ -52,6 +53,8 @@ spec:
       namespace: cert-manager
     - server: https://kubernetes.default.svc
       namespace: split-dns
+    - server: https://kubernetes.default.svc
+      namespace: sops-manifest-operator-system
     - server: https://kubernetes.default.svc
       namespace: kube-system
     - server: https://kubernetes.default.svc

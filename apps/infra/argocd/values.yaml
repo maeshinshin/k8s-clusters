@@ -6,6 +6,22 @@ server:
 
 configs:
   cm:
+    resource.customizations.health.sops.maeshin.dev_SopsManifest: |
+      local hs = {status = "Progressing", message = "Waiting for the operator"}
+      if obj.status == nil or obj.status.observedGeneration ~= obj.metadata.generation then
+        return hs
+      end
+      for _, condition in ipairs(obj.status.conditions or {}) do
+        if condition.type == "Ready" then
+          if condition.status == "True" then
+            hs.status = "Healthy"
+          elseif condition.status == "False" then
+            hs.status = "Degraded"
+          end
+          hs.message = condition.reason .. ": " .. condition.message
+        end
+      end
+      return hs
     resource.exclusions: |
       - apiGroups:
         - discovery.k8s.io

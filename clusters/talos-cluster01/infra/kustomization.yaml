@@ -23,3 +23,4 @@ resources:
   - whoami-app.yaml
   - cert-manager-app.yaml
   - split-dns-app.yaml
+  - sops-manifest-operator-app.yaml

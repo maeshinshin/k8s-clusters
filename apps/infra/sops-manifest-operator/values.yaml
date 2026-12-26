@@ -1,0 +1,3 @@
+allowedResources:
+  - apiGroups: [gateway.networking.k8s.io]
+    resources: [httproutes]
