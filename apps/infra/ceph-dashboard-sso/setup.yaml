@@ -1,0 +1,89 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ceph-dashboard-sso
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 4
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 2016
+        runAsGroup: 2016
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: ceph
+          image: quay.io/ceph/ceph:v20.2.4
+          command:
+            - /bin/bash
+            - -euo
+            - pipefail
+            - -c
+            - |
+              umask 077
+              printf '[%s]\nkey = %s\n' "$CEPH_USERNAME" "$(cat /etc/rook-secret/ceph-secret)" > /tmp/keyring
+              printf '[global]\nmon_host = %s\n' "$(sed 's/[a-z0-9_-]\+=//g' /etc/rook/data)" > /tmp/ceph.conf
+              ceph() { command ceph --conf /tmp/ceph.conf --keyring /tmp/keyring --name "$CEPH_USERNAME" --connect-timeout 30 "$@"; }
+              if ! ceph dashboard ac-user-show akadmin > /dev/null 2>&1; then
+                head -c 32 /dev/urandom | base64 > /tmp/password
+                ceph dashboard ac-user-create akadmin -i /tmp/password administrator > /dev/null
+              fi
+              ceph dashboard sso setup saml2 "$(cat /etc/sso/url)" "$(cat /etc/sso/idp-metadata)" http://schemas.goauthentik.io/2021/02/saml/username > /dev/null
+              ceph dashboard sso enable saml2
+              ceph dashboard sso status
+          env:
+            - name: CEPH_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: rook-ceph-mon
+                  key: ceph-username
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: mon-endpoints
+              mountPath: /etc/rook
+              readOnly: true
+            - name: admin-secret
+              mountPath: /etc/rook-secret
+              readOnly: true
+            - name: sso
+              mountPath: /etc/sso
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+        - name: mon-endpoints
+          configMap:
+            name: rook-ceph-mon-endpoints
+            items:
+              - key: data
+                path: data
+        - name: admin-secret
+          secret:
+            secretName: rook-ceph-mon
+            items:
+              - key: ceph-secret
+                path: ceph-secret
+        - name: sso
+          secret:
+            secretName: ceph-dashboard-sso
