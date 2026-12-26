@@ -1,11 +1,37 @@
 server:
+  podLabels:
+    tunnel-exposed: "true"
+  dnsPolicy: None
+  dnsConfig:
+    nameservers:
+      - 10.111.255.200
+      - 10.96.0.10
+    searches:
+      - argocd.svc.cluster.local
+      - svc.cluster.local
+      - cluster.local
+    options:
+      - name: ndots
+        value: "5"
+      - name: timeout
+        value: "2"
   service:
     type: LoadBalancer
     annotations:
       lbipam.cilium.io/ips: 192.168.0.64
 
 configs:
+  rbac:
+    policy.csv: |
+      g, argocd-admins, role:admin
   cm:
+    url: ""
+    oidc.config: |
+      name: Authentik
+      issuer: $argocd-oidc:issuer
+      clientID: $argocd-oidc:clientID
+      clientSecret: $argocd-oidc:clientSecret
+      requestedScopes: [openid, profile, email]
     resource.customizations.health.sops.maeshin.dev_SopsManifest: |
       local hs = {status = "Progressing", message = "Waiting for the operator"}
       if obj.status == nil or obj.status.observedGeneration ~= obj.metadata.generation then

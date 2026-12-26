@@ -17,6 +17,10 @@ spec:
             k8s:io.kubernetes.pod.namespace: monitoring
             app.kubernetes.io/name: grafana
             app.kubernetes.io/instance: kube-prometheus-stack
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: argocd
+            app.kubernetes.io/name: argocd-server
+            app.kubernetes.io/instance: argocd
       toPorts:
         - ports:
             - {port: "1053", protocol: UDP}
