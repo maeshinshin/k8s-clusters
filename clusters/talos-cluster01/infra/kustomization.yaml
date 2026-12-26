@@ -27,3 +27,4 @@ resources:
   - split-dns-app.yaml
   - sops-manifest-operator-app.yaml
   - encrypted-manifests-app.yaml
+  - cloudnative-pg-app.yaml

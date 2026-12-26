@@ -22,6 +22,7 @@ spec:
     - https://kubernetes-sigs.github.io/metrics-server/
     - https://charts.jetstack.io
     - ghcr.io/maeshinshin/charts
+    - https://cloudnative-pg.github.io/charts
   destinations:
     - server: https://kubernetes.default.svc
       namespace: argocd
@@ -59,6 +60,8 @@ spec:
       namespace: kube-system
     - server: https://kubernetes.default.svc
       namespace: ichor-system
+    - server: https://kubernetes.default.svc
+      namespace: cnpg-system
   clusterResourceWhitelist:
     - group: "*"
       kind: "*"
