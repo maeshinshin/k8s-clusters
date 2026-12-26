@@ -5,3 +5,4 @@ resources:
   - clusterissuer-letsencrypt.sops.yaml
   - certificate-authentik-web-tls.sops.yaml
   - httproute-authentik.sops.yaml
+  - httproute-grafana.sops.yaml
