@@ -3,5 +3,13 @@ kind: Kustomization
 resources:
   - sealed-authentik-postgresql.yaml
   - sealed-authentik-secrets.yaml
+  - sealed-authentik-grafana-oidc.yaml
   - sealed-r2-backup.yaml
   - postgresql-backup.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+  - name: authentik-blueprints
+    namespace: authentik
+    files:
+      - grafana.yaml=blueprint-grafana.yaml

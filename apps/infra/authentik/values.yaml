@@ -3,6 +3,10 @@ authentik:
   existingSecret:
     secretName: authentik-secrets
 
+blueprints:
+  configMaps:
+    - authentik-blueprints
+
 postgresql:
   enabled: true
   auth:
@@ -49,6 +53,9 @@ server:
         release: kube-prometheus-stack
 
 worker:
+  envFrom:
+    - secretRef:
+        name: authentik-grafana-oidc
   securityContext: *podSecurityContext
   containerSecurityContext: *containerSecurityContext
   volumes:
