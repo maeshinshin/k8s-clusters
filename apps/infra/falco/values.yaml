@@ -26,6 +26,9 @@ falcosidekick:
     replicaCount: 1
     user: ""
     existingSecret: falcosidekick-ui-credentials
+    disableauth: true
+    image:
+      tag: 2.3.1
     service:
       type: ClusterIP
     redis:
