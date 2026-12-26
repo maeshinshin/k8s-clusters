@@ -61,42 +61,6 @@
           "type": "dashboard"
         },
         "type": "dashboard"
-      },
-      {
-        "datasource": {
-          "type": "datasource",
-          "uid": "grafana"
-        },
-        "enable": true,
-        "hide": false,
-        "iconColor": "#5c4ee5",
-        "name": "terraform",
-        "target": {
-          "limit": 100,
-          "matchAny": false,
-          "tags": [
-            "terraform"
-          ],
-          "type": "tags"
-        }
-      },
-      {
-        "datasource": {
-          "type": "datasource",
-          "uid": "grafana"
-        },
-        "enable": true,
-        "hide": false,
-        "iconColor": "red",
-        "name": "oncall",
-        "target": {
-          "limit": 100,
-          "matchAny": false,
-          "tags": [
-            "oncall"
-          ],
-          "type": "tags"
-        }
       }
     ]
   },
@@ -1643,7 +1607,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "No data is generally a good thing here.",
+      "description": "Share of CPU quota periods in which the container was throttled. No data is generally a good thing here.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1653,7 +1617,7 @@
             "axisBorderShow": false,
             "axisCenteredZero": false,
             "axisColorMode": "text",
-            "axisLabel": "SECONDS",
+            "axisLabel": "THROTTLED",
             "axisPlacement": "auto",
             "barAlignment": 0,
             "barWidthFactor": 0.6,
@@ -1754,7 +1718,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "No data is generally a good thing here.",
+      "description": "CPU package and NVMe composite temperature.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1764,7 +1728,7 @@
             "axisBorderShow": false,
             "axisCenteredZero": false,
             "axisColorMode": "text",
-            "axisLabel": "NB",
+            "axisLabel": "",
             "axisPlacement": "auto",
             "barAlignment": 0,
             "barWidthFactor": 0.6,
@@ -2992,9 +2956,9 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(rate(node_network_receive_bytes_total{device=\"lo\", cluster=\"$cluster\", job=\"$job\"}[$__rate_interval])) by (instance)",
+          "expr": "sum(rate(node_network_receive_bytes_total{device=\"lo\", cluster=\"$cluster\", job=\"$job\"}[$__rate_interval])) by (instance) * on (instance) group_left (nodename) node_uname_info{cluster=\"$cluster\"}",
           "interval": "$resolution",
-          "legendFormat": "Received bytes in {{ instance }}",
+          "legendFormat": "Received bytes in {{ nodename }}",
           "range": true,
           "refId": "A"
         },
@@ -3004,15 +2968,15 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "- sum(rate(node_network_transmit_bytes_total{device=\"lo\", cluster=\"$cluster\", job=\"$job\"}[$__rate_interval])) by (instance)",
+          "expr": "- sum(rate(node_network_transmit_bytes_total{device=\"lo\", cluster=\"$cluster\", job=\"$job\"}[$__rate_interval])) by (instance) * on (instance) group_left (nodename) node_uname_info{cluster=\"$cluster\"}",
           "hide": false,
           "interval": "$resolution",
-          "legendFormat": "Transmitted bytes in {{ instance }}",
+          "legendFormat": "Transmitted bytes in {{ nodename }}",
           "range": true,
           "refId": "B"
         }
       ],
-      "title": "Network Received (loopback only) by instance",
+      "title": "Network Received (loopback only) by node",
       "type": "timeseries"
     }
   ],
