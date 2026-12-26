@@ -62,6 +62,8 @@ spec:
       namespace: ichor-system
     - server: https://kubernetes.default.svc
       namespace: cnpg-system
+    - server: https://kubernetes.default.svc
+      namespace: moco-system
   clusterResourceWhitelist:
     - group: "*"
       kind: "*"

@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: moco
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "13"
+spec:
+  project: infra
+  source:
+    repoURL: https://github.com/maeshinshin/k8s-clusters.git
+    targetRevision: HEAD
+    path: apps/infra/moco
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: moco-system
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true

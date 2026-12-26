@@ -1,0 +1,68 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: moco-agent
+  namespace: moco-system
+  labels:
+    app.kubernetes.io/name: moco
+spec:
+  namespaceSelector:
+    any: true
+  podMetricsEndpoints:
+    - path: /metrics
+      port: agent-metrics
+  selector:
+    matchLabels:
+      app.kubernetes.io/created-by: moco
+      app.kubernetes.io/name: mysql
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: moco-controller
+  namespace: moco-system
+  labels:
+    app.kubernetes.io/name: moco
+spec:
+  namespaceSelector:
+    matchNames:
+      - moco-system
+  podMetricsEndpoints:
+    - path: /metrics
+      port: metrics
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: moco-controller
+      app.kubernetes.io/name: moco
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: moco-mysql
+  namespace: moco-system
+  labels:
+    app.kubernetes.io/name: moco
+spec:
+  namespaceSelector:
+    any: true
+  podMetricsEndpoints:
+    - path: /metrics
+      port: mysqld-metrics
+      relabelings:
+        - action: replace
+          sourceLabels:
+            - __meta_kubernetes_pod_label_app_kubernetes_io_instance
+          targetLabel: name
+        - action: replace
+          regex: .*-([0-9])
+          sourceLabels:
+            - __meta_kubernetes_pod_label_statefulset_kubernetes_io_pod_name
+          targetLabel: index
+        - action: replace
+          sourceLabels:
+            - __meta_kubernetes_pod_label_moco_cybozu_com_role
+          targetLabel: role
+  selector:
+    matchLabels:
+      app.kubernetes.io/created-by: moco
+      app.kubernetes.io/name: mysql

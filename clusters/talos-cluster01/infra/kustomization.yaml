@@ -28,3 +28,4 @@ resources:
   - sops-manifest-operator-app.yaml
   - encrypted-manifests-app.yaml
   - cloudnative-pg-app.yaml
+  - moco-app.yaml
