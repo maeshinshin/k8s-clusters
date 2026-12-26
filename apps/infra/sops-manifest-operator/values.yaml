@@ -1,3 +1,7 @@
 allowedResources:
+  - apiGroups: [""]
+    resources: [configmaps]
   - apiGroups: [gateway.networking.k8s.io]
     resources: [httproutes]
+  - apiGroups: [cert-manager.io]
+    resources: [certificates, clusterissuers]
