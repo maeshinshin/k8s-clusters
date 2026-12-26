@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    grafana_dashboard: "1"
+configMapGenerator:
+  - name: k8s-addons-prometheus-dashboard
+    files:
+      - k8s-addons-prometheus.json
+  - name: k8s-addons-trivy-operator-dashboard
+    files:
+      - k8s-addons-trivy-operator.json
+  - name: k8s-system-api-server-dashboard
+    files:
+      - k8s-system-api-server.json
+  - name: k8s-system-coredns-dashboard
+    files:
+      - k8s-system-coredns.json
+  - name: k8s-views-global-dashboard
+    files:
+      - k8s-views-global.json
+  - name: k8s-views-namespaces-dashboard
+    files:
+      - k8s-views-namespaces.json
+  - name: k8s-views-nodes-dashboard
+    files:
+      - k8s-views-nodes.json
+  - name: k8s-views-pods-dashboard
+    files:
+      - k8s-views-pods.json
