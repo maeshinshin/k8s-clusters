@@ -4,3 +4,4 @@ resources:
   - clusterissuer-letsencrypt-staging.sops.yaml
   - clusterissuer-letsencrypt.sops.yaml
   - certificate-authentik-web-tls.sops.yaml
+  - httproute-authentik.sops.yaml
