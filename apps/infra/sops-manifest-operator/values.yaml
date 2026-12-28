@@ -5,3 +5,4 @@ allowedResources:
     resources: [httproutes]
   - apiGroups: [cert-manager.io]
     resources: [certificates, clusterissuers]
+keyNamespaces: [sops-manifest-operator-system]
