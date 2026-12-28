@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: ichor-upstream-oidc
+  namespace: ichor-system
+spec:
+  encryptedData:
+    client-secret: AgAWfQkbAVGIcOf4Ix3kDjkwe54C8povG0Yb5WrBbCeIynBRxO7GmLxZw14uRam4WuZUbwsD8GUjaxtSM4zIybMDZA2sY4hKk+m3+2exnAs8id/Xo1sRrAMbczpnyYEzbVGsOqPWdfP74N7I1peSFguEwLZY92mxKuBvLWu8+CWuLwOda8I8lyfor+OtX57oPFapTnG9GQ0z9o4KlHTZ9b/I+QCbOjH9dmWgcPJvJnqEli6RIEViHlKmOLF+W+qTGLs1CNPfFAge6WVu96BmHaOCoiYBBVaiESFpSjePFave4BIUZTdAYh8aceEdgrC/yWI41+WuFBPp7kCAd8YrZocmCJVuyXDhqrbGZ3o3bF7R1haNkc67i08IcEmJrRO2JBQDmXtQwr0UAT00Y+7wAFuKScctNG9jPxddO2aXtykA1rUy6A9awph0gtaeUK9kKd+1Tb0PEckwgjnGzl/q4xAnYuz1LlnsMZit7qluO8j4/QbB5bUpFUVyuu7EiM5b3/dAoOwie9dsjn9pUCsJ9OwbbJvn8WIUWv2RmGBmorweM5M+ysUyGCc3XK98e6z1oc/S3ucYEMMnGIt6tlE3Z6fc4h+2nbly6RS8EHwMsIE5Wm3YG8OLCG7xvEZO3hbRP7mHkr5mtaeaJh6/4i99cKLU0CwCsAsQ41bk2O1NYaTHUV9+bUVdsScXs9O47FypG1rnpVew1B72KXpfG36Eg9BEaPVCdlyj1Pejf1ZmdhIe7r7qjCRfnL53PJyDiW0DZgQ=
+  template:
+    metadata:
+      name: ichor-upstream-oidc
+      namespace: ichor-system
+    type: Opaque

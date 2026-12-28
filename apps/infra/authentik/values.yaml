@@ -59,6 +59,8 @@ worker:
     - secretRef:
         name: authentik-argocd-oidc
     - secretRef:
+        name: authentik-ichor-oidc
+    - secretRef:
         name: authentik-proxy-urls
   securityContext: *podSecurityContext
   containerSecurityContext: *containerSecurityContext
